@@ -13,7 +13,25 @@
 		52CBAAC62A5963D60000FF9D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 52CBAAC42A5963D60000FF9D /* Main.storyboard */; };
 		52CBAAC82A5963D70000FF9D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 52CBAAC72A5963D70000FF9D /* Assets.xcassets */; };
 		52CBAACB2A5963D70000FF9D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 52CBAAC92A5963D70000FF9D /* LaunchScreen.storyboard */; };
+		52CBAAD52A59714B0000FF9D /* WebViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CBAAD42A59714B0000FF9D /* WebViewController.swift */; };
+		52CBAAD72A5971BB0000FF9D /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = 52CBAAD62A5971BB0000FF9D /* index.html */; };
+		52CBAB0A2A59A1CC0000FF9D /* Warbler.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 52CBAB092A59A1CC0000FF9D /* Warbler.framework */; };
+		52CBAB0B2A59A1CC0000FF9D /* Warbler.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 52CBAB092A59A1CC0000FF9D /* Warbler.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		52CBAB0C2A59A1CC0000FF9D /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				52CBAB0B2A59A1CC0000FF9D /* Warbler.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		52CBAABB2A5963D60000FF9D /* iOSExample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iOSExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -24,7 +42,9 @@
 		52CBAAC72A5963D70000FF9D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		52CBAACA2A5963D70000FF9D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		52CBAACC2A5963D70000FF9D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		52CBAAD32A5964950000FF9D /* Warbler */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = Warbler; path = ../..; sourceTree = "<group>"; };
+		52CBAAD42A59714B0000FF9D /* WebViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewController.swift; sourceTree = "<group>"; };
+		52CBAAD62A5971BB0000FF9D /* index.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = index.html; sourceTree = "<group>"; };
+		52CBAB092A59A1CC0000FF9D /* Warbler.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = Warbler.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -32,6 +52,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				52CBAB0A2A59A1CC0000FF9D /* Warbler.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -41,9 +62,9 @@
 		52CBAAB22A5963D60000FF9D = {
 			isa = PBXGroup;
 			children = (
-				52CBAAD22A5964950000FF9D /* Packages */,
 				52CBAABD2A5963D60000FF9D /* iOSExample */,
 				52CBAABC2A5963D60000FF9D /* Products */,
+				52CBAB082A59A1CC0000FF9D /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -61,6 +82,8 @@
 				52CBAABE2A5963D60000FF9D /* AppDelegate.swift */,
 				52CBAAC02A5963D60000FF9D /* SceneDelegate.swift */,
 				52CBAAC22A5963D60000FF9D /* ViewController.swift */,
+				52CBAAD42A59714B0000FF9D /* WebViewController.swift */,
+				52CBAAD62A5971BB0000FF9D /* index.html */,
 				52CBAAC42A5963D60000FF9D /* Main.storyboard */,
 				52CBAAC72A5963D70000FF9D /* Assets.xcassets */,
 				52CBAAC92A5963D70000FF9D /* LaunchScreen.storyboard */,
@@ -69,12 +92,12 @@
 			path = iOSExample;
 			sourceTree = "<group>";
 		};
-		52CBAAD22A5964950000FF9D /* Packages */ = {
+		52CBAB082A59A1CC0000FF9D /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				52CBAAD32A5964950000FF9D /* Warbler */,
+				52CBAB092A59A1CC0000FF9D /* Warbler.framework */,
 			);
-			name = Packages;
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -87,6 +110,7 @@
 				52CBAAB72A5963D60000FF9D /* Sources */,
 				52CBAAB82A5963D60000FF9D /* Frameworks */,
 				52CBAAB92A5963D60000FF9D /* Resources */,
+				52CBAB0C2A59A1CC0000FF9D /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -136,6 +160,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				52CBAACB2A5963D70000FF9D /* LaunchScreen.storyboard in Resources */,
+				52CBAAD72A5971BB0000FF9D /* index.html in Resources */,
 				52CBAAC82A5963D70000FF9D /* Assets.xcassets in Resources */,
 				52CBAAC62A5963D60000FF9D /* Main.storyboard in Resources */,
 			);
@@ -151,6 +176,7 @@
 				52CBAAC32A5963D60000FF9D /* ViewController.swift in Sources */,
 				52CBAABF2A5963D60000FF9D /* AppDelegate.swift in Sources */,
 				52CBAAC12A5963D60000FF9D /* SceneDelegate.swift in Sources */,
+				52CBAAD52A59714B0000FF9D /* WebViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
