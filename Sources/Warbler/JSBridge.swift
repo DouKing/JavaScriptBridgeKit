@@ -17,6 +17,7 @@ public class JSBridge: NSObject {
     public var didReceiveMessage: ((Any) -> Void)?
     
     private var methodHandlers: [String: Handler] = [:]
+    private let queue = DispatchQueue(label: "com.warbler.jsbridge")
     
     public init(handlerName: String, webView: WKWebView!) {
         self.handlerName = handlerName
@@ -25,14 +26,20 @@ public class JSBridge: NSObject {
         
         self.prepareJS()
     }
-    
+}
+
+extension JSBridge {
     public func registerMethod(_ methodName: String, handler: @escaping Handler) {
         if methodName.isEmpty { return }
-        self.methodHandlers[methodName] = handler
+        self.queue.sync {
+            self.methodHandlers[methodName] = handler
+        }
     }
     
     public func removeMethod(_ methodName: String) {
-        self.methodHandlers.removeValue(forKey: methodName)
+        self.queue.sync {
+            _ = self.methodHandlers.removeValue(forKey: methodName)
+        }
     }
     
     public func callMethod(_ methodName: String, parameters: Any?) async throws -> Any {
@@ -94,8 +101,8 @@ extension JSBridge: WKScriptMessageHandlerWithReply {
             return (nil, nil)
         }
         
-        guard let handler = self.methodHandlers[method]
-        else {
+        let handler = self.queue.sync { self.methodHandlers[method] }
+        guard let handler else {
             return (nil, "NO Implementation \(method)")
         }
         

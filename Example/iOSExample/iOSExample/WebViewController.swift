@@ -11,6 +11,10 @@ import Combine
 import Warbler
 
 class WebViewController: UIViewController {
+    
+    deinit {
+        debugPrint("web vc deinit")
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -41,9 +45,15 @@ class WebViewController: UIViewController {
     var cancels = Set<AnyCancellable>()
 
     lazy var webView: WKWebView = {
-        let this = WKWebView()
+        let this = WebView()
         return this
     }()
+}
+
+class WebView: WKWebView {
+    deinit {
+        debugPrint("webView deinit")
+    }
 }
 
 extension WebViewController {
