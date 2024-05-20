@@ -51,8 +51,14 @@ extension WKWebView {
     }
     
     public func removeBridge(_ bridge: JSBridge) {
+        self.removeBridge(withHandlerName: bridge.handlerName)
+    }
+    
+    public func removeBridge(withHandlerName handlerName: String) {
         let userContentController = self.configuration.userContentController
-        userContentController.removeScriptMessageHandler(forName: bridge.handlerName)
+        userContentController.removeScriptMessageHandler(forName: handlerName)
+        
+        self.bridges.removeAll(where: { $0.handlerName == handlerName })
     }
     
     public func addBridge(_ bridge: JSBridge) {
