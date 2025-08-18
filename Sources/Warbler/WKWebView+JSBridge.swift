@@ -13,7 +13,7 @@ extension WKWebView {
         static var Bridges = "kBridges"
     }
     
-    private(set) static var defaultBridgeName = "Bridge"
+    private(set) static var defaultBridgeName = "JSBridge"
     
     public var bridges: [JSBridge] {
         get {

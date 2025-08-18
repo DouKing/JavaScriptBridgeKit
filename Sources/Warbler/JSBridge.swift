@@ -55,7 +55,7 @@ extension JSBridge {
         }
 
         let jsonString = self.formatMessage(message)
-        let js = "\(self.handlerName)._handleMessageFromObjC('\(jsonString)');"
+        let js = "\(self.handlerName)._handleMessageFromWebView('\(jsonString)');"
         return try await self.webView.evaluateJavaScript(js)
     }
 }

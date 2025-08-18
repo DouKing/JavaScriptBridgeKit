@@ -22,7 +22,7 @@ func preprocessorJSCode(bridgeName: String) -> String {
     window.\(bridgeName) = {
         registerHandler: registerHandler,
         callHandler: callHandler,
-        _handleMessageFromObjC: _handleMessageFromObjC
+        _handleMessageFromWebView: _handleMessageFromWebView
     };
     
     var messageHandlers = {};
@@ -39,7 +39,7 @@ func preprocessorJSCode(bridgeName: String) -> String {
         return window.webkit.messageHandlers.\(bridgeName).postMessage(message);
     }
     
-    async function _dispatchMessageFromObjC(messageJSON) {
+    async function _dispatchMessageFromWebView(messageJSON) {
         var message = JSON.parse(messageJSON);
         var handler = messageHandlers[message.handlerName];
         if (!handler) {
@@ -49,8 +49,8 @@ func preprocessorJSCode(bridgeName: String) -> String {
         return await handler(message.data);
     }
     
-    async function _handleMessageFromObjC(messageJSON) {
-        return await _dispatchMessageFromObjC(messageJSON);
+    async function _handleMessageFromWebView(messageJSON) {
+        return await _dispatchMessageFromWebView(messageJSON);
     }
 })();
 """
