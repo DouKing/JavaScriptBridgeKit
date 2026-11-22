@@ -42,7 +42,7 @@ extension JSBridge {
         }
     }
     
-    public func callMethod(_ methodName: String, parameters: Any?) async throws -> Any {
+    public func callMethod(_ methodName: String, parameters: Any?) async throws -> Any? {
         if methodName.isEmpty {
             throw NSError(domain: "", code: -1)
         }
