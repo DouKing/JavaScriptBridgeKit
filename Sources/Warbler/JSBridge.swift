@@ -7,6 +7,7 @@
 
 import WebKit
 
+@MainActor
 public class JSBridge: NSObject {
     public typealias Handler = (Any?) async -> (Any?, String?)
     public typealias Message = [String: Any]
@@ -17,7 +18,6 @@ public class JSBridge: NSObject {
     public var didReceiveMessage: ((Any) -> Void)?
     
     private var methodHandlers: [String: Handler] = [:]
-    private let queue = DispatchQueue(label: "com.warbler.jsbridge")
     
     public init(handlerName: String, webView: WKWebView!) {
         self.handlerName = handlerName
@@ -31,18 +31,14 @@ public class JSBridge: NSObject {
 extension JSBridge {
     public func registerMethod(_ methodName: String, handler: @escaping Handler) {
         if methodName.isEmpty { return }
-        self.queue.sync {
-            self.methodHandlers[methodName] = handler
-        }
+        self.methodHandlers[methodName] = handler
     }
     
     public func removeMethod(_ methodName: String) {
-        self.queue.sync {
-            _ = self.methodHandlers.removeValue(forKey: methodName)
-        }
+        self.methodHandlers.removeValue(forKey: methodName)
     }
     
-    public func callMethod(_ methodName: String, parameters: Any?) async throws -> Any? {
+    public func callJavaScriptMethod(_ methodName: String, parameters: Any?) async throws -> Any? {
         if methodName.isEmpty {
             throw NSError(domain: "", code: -1)
         }
@@ -88,9 +84,7 @@ extension JSBridge: WKScriptMessageHandlerWithReply {
     public func userContentController(
         _ userContentController: WKUserContentController, didReceive message: WKScriptMessage
     ) async -> (Any?, String?) {
-        let (name, body) = await MainActor.run {
-            return (message.name, message.body)
-        }
+        let (name, body) = (message.name, message.body)
         
         guard name == self.handlerName else { return (nil, nil) }
         self.didReceiveMessage?(message.body)
@@ -101,7 +95,7 @@ extension JSBridge: WKScriptMessageHandlerWithReply {
             return (nil, nil)
         }
         
-        let handler = self.queue.sync { self.methodHandlers[method] }
+        let handler = self.methodHandlers[method]
         guard let handler else {
             return (nil, "NO Implementation \(method)")
         }

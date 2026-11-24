@@ -9,8 +9,8 @@ import WebKit
 
 extension WKWebView {
     private struct AssociatedKeys {
-        static var DefaultBridge = "kDefaultBridge"
-        static var Bridges = "kBridges"
+        static let DefaultBridge = "kDefaultBridge"
+        static let Bridges = "kBridges"
     }
     
     private(set) static var defaultBridgeName = "JSBridge"
