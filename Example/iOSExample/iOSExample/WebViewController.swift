@@ -46,6 +46,7 @@ class WebViewController: UIViewController {
 
     lazy var webView: WKWebView = {
         let this = WebView()
+        this.isInspectable = true
         return this
     }()
 }
@@ -70,8 +71,25 @@ extension WebViewController {
         
         let page = self.webView.addBridge(withHandlerName: "Page")
         
-        page?.registerMethod("setButtons", handler: { data in
-            print("native receive js calling setButtons", data ?? "XX")
+        page?.registerMethod("setButtons", handler: { [weak self, weak page] message in
+            print("native receive js calling setButtons", message ?? "XX")
+
+            guard let json = message as? [String: Any],
+                  let callback = json["callback"] as? String,
+                  let buttons = json["data"] as? [[String: String]]
+            else {
+                return (false, "parameters not correct")
+            }
+            
+            self?.navigationItem.rightBarButtonItems = buttons.enumerated().map({ (index, info) in
+                let title = info["title", default: "unknown"]
+                return UIBarButtonItem(title: title, primaryAction: UIAction(handler: { _ in
+                    Task {
+                        try? await page?.callJavaScriptMethod(callback, parameters: index)
+                    }
+                }))
+            })
+            
             return (true, nil)
         })
     }

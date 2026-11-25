@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 60;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -15,23 +15,8 @@
 		52CBAACB2A5963D70000FF9D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 52CBAAC92A5963D70000FF9D /* LaunchScreen.storyboard */; };
 		52CBAAD52A59714B0000FF9D /* WebViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CBAAD42A59714B0000FF9D /* WebViewController.swift */; };
 		52CBAAD72A5971BB0000FF9D /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = 52CBAAD62A5971BB0000FF9D /* index.html */; };
-		52CBAB0A2A59A1CC0000FF9D /* Warbler.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 52CBAB092A59A1CC0000FF9D /* Warbler.framework */; };
-		52CBAB0B2A59A1CC0000FF9D /* Warbler.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 52CBAB092A59A1CC0000FF9D /* Warbler.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		AAE9438730B46C4E0036304B /* Warbler in Frameworks */ = {isa = PBXBuildFile; productRef = AAE9438630B46C4E0036304B /* Warbler */; };
 /* End PBXBuildFile section */
-
-/* Begin PBXCopyFilesBuildPhase section */
-		52CBAB0C2A59A1CC0000FF9D /* Embed Frameworks */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 10;
-			files = (
-				52CBAB0B2A59A1CC0000FF9D /* Warbler.framework in Embed Frameworks */,
-			);
-			name = "Embed Frameworks";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		52CBAABB2A5963D60000FF9D /* iOSExample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iOSExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -52,7 +37,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				52CBAB0A2A59A1CC0000FF9D /* Warbler.framework in Frameworks */,
+				AAE9438730B46C4E0036304B /* Warbler in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -110,13 +95,15 @@
 				52CBAAB72A5963D60000FF9D /* Sources */,
 				52CBAAB82A5963D60000FF9D /* Frameworks */,
 				52CBAAB92A5963D60000FF9D /* Resources */,
-				52CBAB0C2A59A1CC0000FF9D /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			name = iOSExample;
+			packageProductDependencies = (
+				AAE9438630B46C4E0036304B /* Warbler */,
+			);
 			productName = iOSExample;
 			productReference = 52CBAABB2A5963D60000FF9D /* iOSExample.app */;
 			productType = "com.apple.product-type.application";
@@ -145,6 +132,9 @@
 				Base,
 			);
 			mainGroup = 52CBAAB22A5963D60000FF9D;
+			packageReferences = (
+				AAE9438530B46C4E0036304B /* XCLocalSwiftPackageReference "../../../Warbler" */,
+			);
 			productRefGroup = 52CBAABC2A5963D60000FF9D /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -330,7 +320,7 @@
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -358,7 +348,7 @@
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -394,6 +384,20 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		AAE9438530B46C4E0036304B /* XCLocalSwiftPackageReference "../../../Warbler" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../../Warbler;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AAE9438630B46C4E0036304B /* Warbler */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Warbler;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 52CBAAB32A5963D60000FF9D /* Project object */;
 }

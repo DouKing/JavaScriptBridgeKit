@@ -47,11 +47,15 @@
     var buttons = [{ "title": '按钮0' }, { "title": '按钮1' }];
     function setRightButtons() {
       log('JS calling native method "setButtons"', buttons);
-      JSPage.callHandler('setButtons', { 'callback': 'handleTapButtonAction', 'data': buttons })
-        .then(result => log('JS got native `setButtons` response', result));
+      JSPage.callHandler('setButtons', {'callback': 'handleTapButtonAction', 'data': buttons})
+        .then(
+          result => log('JS got native `setButtons` response', result),
+          error => log('JS got native `setButtons` error', error)
+        );
     }
 
     function nslog(data) {
+      log("JS call `nslog`", data);
       JSBridge.callHandler('nslog', data)
         .then(data => log('JS got native `nslog` response', data));
     }
