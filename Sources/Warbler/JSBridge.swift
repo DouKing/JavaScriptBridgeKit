@@ -13,18 +13,22 @@ public class JSBridge: NSObject {
     public typealias Message = [String: Any]
     
     public let handlerName: String
-    public private(set) weak var webView: WKWebView!
+    public private(set) weak var webView: WKWebView?
     
     public var didReceiveMessage: ((Any) -> Void)?
     
     private var methodHandlers: [String: Handler] = [:]
     
-    public init(handlerName: String, webView: WKWebView!) {
+    public init(handlerName: String, webView: WKWebView) {
         self.handlerName = handlerName
         self.webView = webView
         super.init()
         
         self.prepareJS()
+    }
+    
+    isolated deinit {
+        self.webView?.configuration.userContentController.removeScriptMessageHandler(forName: self.handlerName, contentWorld: .page)
     }
 }
 
@@ -52,19 +56,24 @@ extension JSBridge {
 
         let jsonString = self.formatMessage(message)
         let js = "\(self.handlerName)._handleMessageFromWebView('\(jsonString)');"
-        return try await self.webView.evaluateJavaScript(js)
+        return try await self.webView?.evaluateJavaScript(js)
     }
 }
 
 extension JSBridge {
     private func prepareJS() {
         self.addJS(preprocessorJSCode(bridgeName: self.handlerName), forMainFrameOnly: false)
+        
+        if let userContentController = self.webView?.configuration.userContentController {
+            userContentController.removeScriptMessageHandler(forName: self.handlerName)
+            userContentController.addScriptMessageHandler(JSMessageHandler(delegate: self), contentWorld: .page, name: self.handlerName)
+        }
     }
     
     private func addJS(_ js: String, forMainFrameOnly flag: Bool) {
         if js.isEmpty { return }
         let userScript = WKUserScript(source: ";\(js);", injectionTime: .atDocumentStart, forMainFrameOnly: flag)
-        self.webView.configuration.userContentController.addUserScript(userScript)
+        self.webView?.configuration.userContentController.addUserScript(userScript)
     }
     
     private func formatMessage(_ message: Message) -> String {
@@ -80,9 +89,30 @@ extension JSBridge {
 
 // MARK: - WKScriptMessageHandlerWithReply
 
-extension JSBridge: WKScriptMessageHandlerWithReply {
-    public func userContentController(
-        _ userContentController: WKUserContentController, didReceive message: WKScriptMessage
+@MainActor
+protocol JSMessageHandlerDelegate: NSObjectProtocol {
+    func jsMessageHandler(_ jsMessageHandler: JSMessageHandler, userContentController: WKUserContentController, didReceive message: WKScriptMessage) async -> (Any?, String?)
+}
+
+@MainActor
+final class JSMessageHandler: NSObject, WKScriptMessageHandlerWithReply {
+    weak var delegate: JSMessageHandlerDelegate?
+    
+    init(delegate: JSMessageHandlerDelegate? = nil) {
+        self.delegate = delegate
+    }
+    
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) async -> (Any?, String?) {
+        guard let delegate else {
+            return (nil, nil)
+        }
+        return await delegate.jsMessageHandler(self, userContentController: userContentController, didReceive: message)
+    }
+}
+
+extension JSBridge: JSMessageHandlerDelegate {
+    func jsMessageHandler(
+        _ jsMessageHandler: JSMessageHandler, userContentController: WKUserContentController, didReceive message: WKScriptMessage
     ) async -> (Any?, String?) {
         let (name, body) = (message.name, message.body)
         

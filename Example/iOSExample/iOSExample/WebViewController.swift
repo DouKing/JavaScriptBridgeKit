@@ -42,6 +42,9 @@ class WebViewController: UIViewController {
         self.webView.frame = self.view.bounds
     }
     
+    private lazy var bridge = JSBridge(handlerName: "JSBridge", webView: self.webView)
+    private lazy var page = JSBridge(handlerName: "Page", webView: self.webView)
+
     var cancels = Set<AnyCancellable>()
 
     lazy var webView: WKWebView = {
@@ -59,19 +62,17 @@ class WebView: WKWebView {
 
 extension WebViewController {
     func preparJS() {
-        self.webView.defaultBridge.registerMethod("nslog") { data in
+        bridge.registerMethod("nslog") { data in
             print("native receive js calling nslog", data ?? "xx")
             return ("native nslog done", nil)
         }
         
-        self.webView.defaultBridge.registerMethod("testNativeMethod") { data in
+        bridge.registerMethod("testNativeMethod") { data in
             print("native receive js calling testNativeMethod", data ?? "xx")
             return ("Hello", nil)
         }
         
-        let page = self.webView.addBridge(withHandlerName: "Page")
-        
-        page?.registerMethod("setButtons", handler: { [weak self, weak page] message in
+        page.registerMethod("setButtons") { [weak self, weak page] message in
             print("native receive js calling setButtons", message ?? "XX")
 
             guard let json = message as? [String: Any],
@@ -91,6 +92,6 @@ extension WebViewController {
             })
             
             return (true, nil)
-        })
+        }
     }
 }
