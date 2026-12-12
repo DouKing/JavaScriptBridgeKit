@@ -8,7 +8,7 @@
 import UIKit
 import WebKit
 import Combine
-import Warbler
+import JavaScriptBridgeKit
 
 class WebViewController: UIViewController {
     
@@ -41,9 +41,6 @@ class WebViewController: UIViewController {
         super.viewDidLayoutSubviews()
         self.webView.frame = self.view.bounds
     }
-    
-    private lazy var bridge = JSBridge(handlerName: "JSBridge", webView: self.webView)
-    private lazy var page = JSBridge(handlerName: "Page", webView: self.webView)
 
     var cancels = Set<AnyCancellable>()
 
@@ -62,36 +59,54 @@ class WebView: WKWebView {
 
 extension WebViewController {
     func preparJS() {
-        bridge.registerMethod("nslog") { data in
-            print("native receive js calling nslog", data ?? "xx")
-            return ("native nslog done", nil)
-        }
-        
-        bridge.registerMethod("testNativeMethod") { data in
-            print("native receive js calling testNativeMethod", data ?? "xx")
-            return ("Hello", nil)
-        }
-        
-        page.registerMethod("setButtons") { [weak self, weak page] message in
-            print("native receive js calling setButtons", message ?? "XX")
+        try! self.webView.jsBridge.registerPlugin(AppInfo())
+        try! self.webView.jsBridge.registerPlugin(Page(viewController: self))
+    }
+}
 
-            guard let json = message as? [String: Any],
-                  let callback = json["callback"] as? String,
-                  let buttons = json["data"] as? [[String: String]]
-            else {
-                return (false, "parameters not correct")
-            }
-            
-            self?.navigationItem.rightBarButtonItems = buttons.enumerated().map({ (index, info) in
-                let title = info["title", default: "unknown"]
-                return UIBarButtonItem(title: title, primaryAction: UIAction(handler: { _ in
-                    Task {
-                        try? await page?.callJavaScriptMethod(callback, parameters: index)
-                    }
-                }))
-            })
-            
-            return (true, nil)
+enum AppPluginError: LocalizedError {
+    case invalidParameters
+}
+
+@JSPlugin("appInfo")
+struct AppInfo {
+    @JSMethod("nslog")
+    func nslog(parameters: Any) {
+        print("native receive js calling nslog", parameters)
+    }
+    
+    @JSMethod("hello")
+    func hello(parameters: String) -> String {
+        print("native receive js calling hello", parameters)
+        return "Hello \(parameters)!"
+    }
+}
+
+@JSPlugin("page")
+class Page {
+    weak var viewController: UIViewController?
+    
+    init(viewController: UIViewController) {
+        self.viewController = viewController
+    }
+    
+    @JSMethod("setButtons")
+    func setButtons(parameters: [String: Any], jsCall: @escaping JSCall) throws {
+        print("native receive js calling setButtons", parameters)
+        
+        guard let callback = parameters["callback"] as? String,
+              let buttons = parameters["data"] as? [[String: String]]
+        else {
+            throw AppPluginError.invalidParameters
         }
+        
+        self.viewController?.navigationItem.rightBarButtonItems = buttons.enumerated().map({ (index, info) in
+            let title = info["title", default: "unknown"]
+            return UIBarButtonItem(title: title, primaryAction: UIAction(handler: { _ in
+                Task {
+                    try? await jsCall(callback, index)
+                }
+            }))
+        })
     }
 }

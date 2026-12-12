@@ -2,23 +2,34 @@
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
+import CompilerPluginSupport
 
 let package = Package(
     name: "Warbler",
-    platforms: [.iOS(.v14), .macOS(.v11)],
+    platforms: [.iOS(.v15), .macOS(.v12)],
     products: [
-        // Products define the executables and libraries a package produces, making them visible to other packages.
-        .library(
-            name: "Warbler",
-            targets: ["Warbler"]),
+        .library(name: "Warbler", targets: ["JavaScriptBridgeKit"]),
+    ],
+    dependencies: [
+        .package(url: "https://github.com/swiftlang/swift-syntax.git", exact: "602.0.0"),
     ],
     targets: [
-        // Targets are the basic building blocks of a package, defining a module or a test suite.
-        // Targets can depend on other targets in this package and products from dependencies.
+        .macro(name: "JavaScriptBridgeMacros", dependencies: [
+            .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
+            .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+            .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
+        ]),
         .target(
-            name: "Warbler"),
-        .testTarget(
-            name: "WarblerTests",
-            dependencies: ["Warbler"]),
-    ]
+            name: "JavaScriptBridgeKit",
+            dependencies: ["JavaScriptBridgeMacros"],
+            resources: [.process("Resources")]
+        ),
+        
+        .testTarget(name: "JavaScriptBridgeMacrosTests", dependencies: [
+            "JavaScriptBridgeMacros",
+            .product(name: "SwiftSyntaxMacrosGenericTestSupport", package: "swift-syntax"),
+        ]),
+        .testTarget(name: "JavaScriptBridgeKitTests", dependencies: ["JavaScriptBridgeKit"]),
+    ],
+    swiftLanguageModes: [.v6]
 )

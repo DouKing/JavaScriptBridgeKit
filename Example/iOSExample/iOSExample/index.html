@@ -32,8 +32,8 @@
     var uniqueId = 1;
     var testCallback;
 
-    var JSBridge = window.JSBridge;
-    var JSPage = window.Page;
+    var JSBridge = window.NativeBridge.appInfo;
+    var JSPage = window.NativeBridge.page;
 
     function log(message, data) {
       var log = document.getElementById('log')
@@ -47,29 +47,34 @@
     var buttons = [{ "title": '按钮0' }, { "title": '按钮1' }];
     function setRightButtons() {
       log('JS calling native method "setButtons"', buttons);
-      JSPage.callHandler('setButtons', {'callback': 'handleTapButtonAction', 'data': buttons})
+      JSPage.setButtons({'callback': 'handleTapButtonAction', 'data': buttons})
         .then(
           result => log('JS got native `setButtons` response', result),
-          error => log('JS got native `setButtons` error', error)
+          error => log('JS got native `setButtons` error', error.message)
         );
     }
 
     function nslog(data) {
       log("JS call `nslog`", data);
-      JSBridge.callHandler('nslog', data)
+      JSBridge.callMethod('nslog', data)
         .then(data => log('JS got native `nslog` response', data));
     }
 
-    JSBridge.callHandler('testNativeMethod', { foo: 'foo', bar: 'bar' })
-      .then(data => log('JS got native `testNativeMethod` response', data));
+    JSBridge.hello({ foo: 'foo', bar: 'bar' })
+      .then(data => log('JS got native `hello` response', data))
+      .catch(error => log('JS got native `hello` error', error.message));
+    
+    JSBridge.hello("John")
+      .then(data => log('JS got native `hello` response', data))
+      .catch(error => log('JS got native `hello` error', error.message));
 
-    JSBridge.registerHandler('log', function (data) {
+    JSBridge.registerMethod('log', async (data) => {
       var message = data;
       log('Native calling js method `log`', message);
       return { key: 'from js', value: data };
     });
 
-    JSPage.registerHandler('handleTapButtonAction', function (index) {
+    JSPage.registerMethod('handleTapButtonAction', async (index) => {
       var response = '点击了' + buttons[index].title;
       log('Native calling js method `handleTapButtonAction`', response);
     });
