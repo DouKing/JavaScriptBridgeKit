@@ -58,7 +58,8 @@ public struct JSPluginMacro: MemberMacro, MemberAttributeMacro, ExtensionMacro {
                 var payloadCheck = ""
                 var payload = "parameters"
                 if let type = parameters.first?.type.trimmedDescription, !["Any?", "Swift.Any?"].contains(type) {
-                    payloadCheck = "guard let payload = parameters as? (\(type)) else { throw JSBridgeError.invalidPayload }\n"
+                    let asType = ["Any", "Swift.Any"].contains(type) ? "" : " as? (\(type))"
+                    payloadCheck = "guard let payload = parameters\(asType) else { throw JSBridgeError.invalidPayload }\n"
                     payload = "payload"
                 }
                 let arguments = zip(parameters, [payload, "jsCall"]).map { parameter, value in

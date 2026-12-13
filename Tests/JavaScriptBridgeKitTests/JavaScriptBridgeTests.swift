@@ -57,8 +57,8 @@ struct JavaScriptBridgeTests {
             try await bridge.app.log(nil)
         }
         
-        await #expect(throws: JSBridgeError.duplicateNamespace("other")) {
-            try await bridge.registerPlugin(OtherPlugin())
+        #expect(throws: JSBridgeError.duplicateNamespace("other")) {
+            try bridge.registerPlugin(OtherPlugin())
         }
         
         try bridge.registerPlugin(AppPlugin())

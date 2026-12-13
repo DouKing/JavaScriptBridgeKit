@@ -22,13 +22,13 @@ struct JavaScriptBridgeMacrosTests {
                 func hello() {}
                 @MainActor
                 @JSMethod("ping")
-                func handlePing(parameters: Any?) -> Result<Any?, Never> { .success(parameters) }
+                func handlePing(parameters: Any) -> Result<Any?, Never> { .success(parameters) }
                 @JSMethod("callback")
                 func handleCallback(parameters: Any?, jsCall: JavaScriptPlugin.JSCall) async -> Result<Any?, Never> { .success(nil) }
                 @JSMethod("log")
-                func log(parameters: Any?, jsCall: JavaScriptPlugin.JSCall) {}
+                func log(_ parameters: Any?, jsCall: JavaScriptPlugin.JSCall) {}
                 @JSMethod("flush")
-                func flush(parameters: Any?) async throws -> Void {}
+                func flush(_ parameters: String) async throws -> Void {}
                 @JSMethod("reset")
                 func reset() -> () {}
                 @JSMethod("value")
@@ -41,13 +41,13 @@ struct JavaScriptBridgeMacrosTests {
                 @MainActor
                 func hello() {}
                 @MainActor
-                func handlePing(parameters: Any?) -> Result<Any?, Never> { .success(parameters) }
+                func handlePing(parameters: Any) -> Result<Any?, Never> { .success(parameters) }
                 @MainActor
                 func handleCallback(parameters: Any?, jsCall: JavaScriptPlugin.JSCall) async -> Result<Any?, Never> { .success(nil) }
                 @MainActor
-                func log(parameters: Any?, jsCall: JavaScriptPlugin.JSCall) {}
+                func log(_ parameters: Any?, jsCall: JavaScriptPlugin.JSCall) {}
                 @MainActor
-                func flush(parameters: Any?) async throws -> Void {}
+                func flush(_ parameters: String) async throws -> Void {}
                 @MainActor
                 func reset() -> () {}
                 @MainActor
@@ -64,14 +64,20 @@ struct JavaScriptBridgeMacrosTests {
                         self.hello()
                         return nil
                     case "ping":
-                        return try self.handlePing(parameters: parameters).get()
+                        guard let payload = parameters else {
+                            throw JSBridgeError.invalidPayload
+                        }
+                        return try self.handlePing(parameters: payload).get()
                     case "callback":
                         return try await self.handleCallback(parameters: parameters, jsCall: jsCall).get()
                     case "log":
-                        self.log(parameters: parameters, jsCall: jsCall)
+                        self.log(parameters, jsCall: jsCall)
                         return nil
                     case "flush":
-                        try await self.flush(parameters: parameters)
+                        guard let payload = parameters as? (String) else {
+                            throw JSBridgeError.invalidPayload
+                        }
+                        try await self.flush(payload)
                         return nil
                     case "reset":
                         return self.reset()

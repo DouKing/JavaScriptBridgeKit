@@ -15,7 +15,7 @@
 		52CBAACB2A5963D70000FF9D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 52CBAAC92A5963D70000FF9D /* LaunchScreen.storyboard */; };
 		52CBAAD52A59714B0000FF9D /* WebViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CBAAD42A59714B0000FF9D /* WebViewController.swift */; };
 		52CBAAD72A5971BB0000FF9D /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = 52CBAAD62A5971BB0000FF9D /* index.html */; };
-		AA92F75A30CD3D8C0021F602 /* Warbler in Frameworks */ = {isa = PBXBuildFile; productRef = AA92F75930CD3D8C0021F602 /* Warbler */; };
+		AA92F75D30CE54C00021F602 /* JavaScriptBridgeKit in Frameworks */ = {isa = PBXBuildFile; productRef = AA92F75C30CE54C00021F602 /* JavaScriptBridgeKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -37,7 +37,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AA92F75A30CD3D8C0021F602 /* Warbler in Frameworks */,
+				AA92F75D30CE54C00021F602 /* JavaScriptBridgeKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -102,7 +102,7 @@
 			);
 			name = iOSExample;
 			packageProductDependencies = (
-				AA92F75930CD3D8C0021F602 /* Warbler */,
+				AA92F75C30CE54C00021F602 /* JavaScriptBridgeKit */,
 			);
 			productName = iOSExample;
 			productReference = 52CBAABB2A5963D60000FF9D /* iOSExample.app */;
@@ -133,7 +133,7 @@
 			);
 			mainGroup = 52CBAAB22A5963D60000FF9D;
 			packageReferences = (
-				AAE9438530B46C4E0036304B /* XCLocalSwiftPackageReference "../../../Warbler" */,
+				AA92F75B30CE54C00021F602 /* XCLocalSwiftPackageReference "../../../Warbler" */,
 			);
 			productRefGroup = 52CBAABC2A5963D60000FF9D /* Products */;
 			projectDirPath = "";
@@ -386,17 +386,16 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		AAE9438530B46C4E0036304B /* XCLocalSwiftPackageReference "../../../Warbler" */ = {
+		AA92F75B30CE54C00021F602 /* XCLocalSwiftPackageReference "../../../Warbler" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../../../Warbler;
 		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		AA92F75930CD3D8C0021F602 /* Warbler */ = {
+		AA92F75C30CE54C00021F602 /* JavaScriptBridgeKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = AAE9438530B46C4E0036304B /* XCLocalSwiftPackageReference "../../../Warbler" */;
-			productName = Warbler;
+			productName = JavaScriptBridgeKit;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

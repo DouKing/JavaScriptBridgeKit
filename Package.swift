@@ -5,10 +5,10 @@ import PackageDescription
 import CompilerPluginSupport
 
 let package = Package(
-    name: "Warbler",
+    name: "JavaScriptBridgeKit",
     platforms: [.iOS(.v15), .macOS(.v12)],
     products: [
-        .library(name: "Warbler", targets: ["JavaScriptBridgeKit"]),
+        .library(name: "JavaScriptBridgeKit", targets: ["JavaScriptBridgeKit"]),
     ],
     dependencies: [
         .package(url: "https://github.com/swiftlang/swift-syntax.git", exact: "602.0.0"),

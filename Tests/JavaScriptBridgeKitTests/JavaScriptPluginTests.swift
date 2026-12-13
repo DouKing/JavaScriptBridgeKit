@@ -27,7 +27,7 @@ final class AppPlugin {
     }
     
     @JSMethod("nslog")
-    func nslog(parameters: Any?, jsCall: JavaScriptPlugin.JSCall) {
+    func nslog(_ parameters: Any?, jsCall: JavaScriptPlugin.JSCall) {
         lastLog = parameters as? String
     }
     
@@ -55,7 +55,7 @@ final class AppPlugin {
     }
     
     @JSMethod("noResult")
-    func noResult(parameters: Any?) -> Result<Any?, AppError> {
+    func noResult(_ parameters: Any) -> Result<Any?, AppError> {
         .success(nil)
     }
     
@@ -84,7 +84,7 @@ struct JavaScriptPluginTests {
         let isMissing = try await plugin.dispatch(method: "isMissing", parameters: nil, jsCall: jsCall)
         #expect(isMissing as? Bool == true)
         
-        let emptyResult = try await plugin.dispatch(method: "noResult", parameters: nil, jsCall: jsCall)
+        let emptyResult = try await plugin.dispatch(method: "noResult", parameters: 1, jsCall: jsCall)
         #expect(emptyResult == nil)
         
         await #expect(throws: AppError.rejected) {
@@ -184,7 +184,7 @@ struct JavaScriptPluginTests {
         #expect(missingParameters as? [Bool] == [true, true, false])
         
         let returnedNull = try await webView.callAsyncJavaScript(
-            "return (await NativeBridge.app.noResult()) === null",
+            "return (await NativeBridge.app.noResult(1)) === null",
             contentWorld: .page
         )
         #expect(returnedNull as? Bool == true)
