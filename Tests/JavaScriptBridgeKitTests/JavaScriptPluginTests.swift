@@ -139,8 +139,10 @@ struct JavaScriptPluginTests {
         try await NavigationObserver().load(
             """
             <script>
-                NativeBridge.app.registerMethod('log', async ({ id }) => id);
-                NativeBridge.app.registerMethod('checkNull', parameters => parameters === null);
+                NativeBridge.app.registerPlugin({
+                    'log': async ({ id }) => id,
+                    checkNull(parameters) { return parameters === null; }
+                });
             </script>
             """,
             in: webView
