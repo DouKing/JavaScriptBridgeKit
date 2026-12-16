@@ -19,6 +19,17 @@ class WebViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         self.view.addSubview(self.webView)
+        self.view.addSubview(self.testingButton)
+        NSLayoutConstraint.activate([
+            self.webView.leadingAnchor.constraint(equalTo: self.view.leadingAnchor),
+            self.webView.trailingAnchor.constraint(equalTo: self.view.trailingAnchor),
+            self.webView.topAnchor.constraint(equalTo: self.view.topAnchor),
+            self.webView.bottomAnchor.constraint(equalTo: self.view.bottomAnchor),
+            
+            self.testingButton.bottomAnchor.constraint(equalTo: self.view.bottomAnchor, constant: -100),
+            self.testingButton.centerXAnchor.constraint(equalTo: self.view.centerXAnchor),
+        ])
+        
         self.webView.publisher(for: \.title)
             .sink { [weak self] title in
                 self?.navigationItem.title = title
@@ -36,17 +47,21 @@ class WebViewController: UIViewController {
         let html = try! String(contentsOfFile: path)
         self.webView.loadHTMLString(html, baseURL: nil)
     }
-    
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
-        self.webView.frame = self.view.bounds
-    }
 
     var cancels = Set<AnyCancellable>()
 
     lazy var webView: WKWebView = {
         let this = WebView()
+        this.translatesAutoresizingMaskIntoConstraints = false
         this.isInspectable = true
+        return this
+    }()
+    
+    lazy var testingButton: UIButton = {
+        let this = UIButton(type: .system)
+        this.translatesAutoresizingMaskIntoConstraints = false
+        this.setTitle("Call JS method", for: .normal)
+        this.addTarget(self, action: #selector(testingCallJS), for: .touchUpInside)
         return this
     }()
 }
@@ -61,6 +76,15 @@ extension WebViewController {
     func preparJS() {
         try! self.webView.jsBridge.registerPlugin(AppInfo())
         try! self.webView.jsBridge.registerPlugin(Page(viewController: self))
+    }
+    
+    @objc
+    func testingCallJS() {
+        Task {
+            if let value = try? await self.webView.jsBridge.appInfo.log("a testing message") {
+                print("got js response:", value)
+            }
+        }
     }
 }
 

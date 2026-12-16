@@ -44,7 +44,7 @@
       else { log.appendChild(el) }
     }
 
-    var buttons = [{ "title": '按钮0' }, { "title": '按钮1' }];
+    var buttons = [{ "title": 'play' }, { "title": 'pause' }];
     function setRightButtons() {
       log('JS calling native method "setButtons"', buttons);
       JSPage.setButtons({'callback': 'handleTapButtonAction', 'data': buttons})
@@ -75,7 +75,7 @@
     });
 
     JSPage.registerMethod('handleTapButtonAction', async (index) => {
-      var response = '点击了' + buttons[index].title;
+      var response = `Clicked button '${buttons[index].title}'`;
       log('Native calling js method `handleTapButtonAction`', response);
     });
   </script>
