@@ -9,19 +9,20 @@ import WebKit
 import ObjectiveC
 
 extension WKWebView {
+    @MainActor
     private struct AssociatedKeys {
-        static let Bridge = "kJSBridge"
+        static var Bridge: UInt8 = 0
     }
     
     public var jsBridge: some JavaScriptBridge {
-        if let bridge = objc_getAssociatedObject(self, AssociatedKeys.Bridge) as? JSBridge {
+        if let bridge = objc_getAssociatedObject(self, &AssociatedKeys.Bridge) as? JSBridge {
             return bridge
         }
         
         let bridge = JSBridge(webView: self)
         objc_setAssociatedObject(
             self,
-            AssociatedKeys.Bridge,
+            &AssociatedKeys.Bridge,
             bridge,
             .OBJC_ASSOCIATION_RETAIN_NONATOMIC
         )
